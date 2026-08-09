@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0E0B16">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="마주">
 <title>마주 · 양방향 통역</title>
 <style>
   :root{
@@ -173,12 +180,13 @@
   <header>
     <div class="brand">
       <h1><em>마주</em> 양방향 통역</h1>
-      <small>듀오 v1 · 서로 자기 언어로 말하세요</small>
+      <small>듀오 v3 설치형 · 서로 자기 언어로 말하세요</small>
     </div>
     <select class="lang-pick" id="langPick">
       <option value="en">🇺🇸 영어</option>
       <option value="ja">🇯🇵 일본어</option>
       <option value="zh">🇨🇳 중국어</option>
+      <option value="th">🇹🇭 태국어</option>
     </select>
     <button class="hbtn" id="newBtn" title="새 대화">🗒</button>
     <button class="hbtn" id="saveBtn" title="저장">💾</button>
@@ -274,6 +282,7 @@ const LANGS = {
   en:{ stt:"en-US", tts:"en-US", mm:"en",    label:"영어",  llm:"영어(English)" },
   ja:{ stt:"ja-JP", tts:"ja-JP", mm:"ja",    label:"일본어", llm:"일본어(Japanese)" },
   zh:{ stt:"zh-CN", tts:"zh-CN", mm:"zh-CN", label:"중국어", llm:"중국어(Mandarin Chinese)" },
+  th:{ stt:"th-TH", tts:"th-TH", mm:"th",    label:"태국어", llm:"태국어(Thai)" },
 };
 const KO_STT="ko-KR";
 const BUILTIN=[
@@ -296,6 +305,9 @@ const FALLBACK={
   zh:[{kind:"pos",ko:"네, 좋아요",t:"好的，可以。",p:"하오더, 커이"},
       {kind:"neg",ko:"괜찮아요, 고마워요",t:"不用了，谢谢。",p:"부융러, 씨에씨에"},
       {kind:"ask",ko:"다시 한 번 말해 주세요",t:"请再说一遍。",p:"칭 짜이 슈오 이비엔"}],
+  th:[{kind:"pos",ko:"네, 좋아요",t:"ครับ/ค่ะ ดีเลย",p:"크랍/카, 디 러이"},
+      {kind:"neg",ko:"괜찮아요, 고마워요",t:"ไม่เป็นไร ขอบคุณครับ/ค่ะ",p:"마이 뻰 라이, 컵쿤 크랍/카"},
+      {kind:"ask",ko:"다시 한 번 말해 주세요",t:"พูดอีกครั้งได้ไหม",p:"풋 익 크랑 다이 마이"}],
 };
 
 /* ================= 상태 ================= */
@@ -786,6 +798,7 @@ $("langPick").addEventListener("change",e=>{
 $("saveBtn").addEventListener("click",saveTxt);
 $("newBtn").addEventListener("click",newChat);
 if("speechSynthesis" in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices(); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
 
 /* ================= 초기화 ================= */
 savedPresets=loadSaved(); favorites=loadFavs();
